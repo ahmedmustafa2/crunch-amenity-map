@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crunch Fitness steam room and sauna map</title>
+<meta name="description" content="Interactive maps of which open U.S. Crunch Fitness clubs list a steam room or sauna.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;font:15px/1.4 system-ui,sans-serif;color:#111827}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 16px;border-bottom:1px solid #d1d5db}
+h1{font-size:16px;margin:0 auto 0 0}
+a{color:#111827}
+.tab{padding:6px 14px;border:1px solid #6b7280;border-radius:6px;text-decoration:none}
+.tab[aria-current]{background:#111827;color:#fff;border-color:#111827}
+a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media(max-width:600px){h1{width:100%}}
+iframe{flex:1;width:100%;border:0}
+</style>
+</head>
+<body>
+<nav>
+<h1>Crunch steam rooms and saunas</h1>
+<a class="tab" href="nyc.html" target="map" data-map="nyc" aria-current="true">NYC</a>
+<a class="tab" href="us.html" target="map" data-map="us">United States</a>
+<span>Full screen: <a href="nyc.html">NYC</a> &middot; <a href="us.html">US</a></span>
+</nav>
+<iframe name="map" src="nyc.html" title="Interactive club map"></iframe>
+<script>
+var tabs = document.querySelectorAll('.tab');
+tabs.forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    tabs.forEach(function (t) { t.removeAttribute('aria-current'); });
+    tab.setAttribute('aria-current', 'true');
+  });
+});
+</script>
+</body>
+</html>

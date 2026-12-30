@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Crunch clubs: NYC metro</title>    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ddcf093969631621cb1d2a0b03415389 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css"/>
+    
+<style>
+.club{font:14px/1.45 system-ui,sans-serif;min-width:210px}
+.club h3{font-size:16px;font-weight:700;margin:0 0 6px}
+.club p{margin:8px 0}
+.badge{color:#fff;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;display:inline-block}
+.legend{position:fixed;left:12px;bottom:24px;z-index:1000;background:#fff;color:#111827;
+  border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.3);padding:10px 14px;font:13px/1.7 system-ui,sans-serif}
+.legend .title{font-weight:700}
+.legend .row{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;margin:0}
+.legend .row>*{width:auto;margin:0;padding:0}
+.legend .row>.dot{width:12px}
+.legend .row.off{opacity:.4}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.legend .n{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.cluster{background:#111827;color:#fff;border:2px solid #fff;border-radius:50%;
+  box-shadow:0 1px 4px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;
+  font:600 13px system-ui,sans-serif}
+@media(max-width:600px){.legend{bottom:52px;font-size:12px;line-height:1.5;padding:8px 10px}}
+</style>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_ddcf093969631621cb1d2a0b03415389" ></div>
+        
+    
+<div class="legend" role="region" aria-label="Map legend">
+<div class="title">Crunch clubs: NYC metro</div>
+<div class="row" data-tier="1"><span class="dot" style="background:#7C3AED"></span><span>Steam room</span><span class="n">4</span></div>
+<div class="row" data-tier="2"><span class="dot" style="background:#EA580C"></span><span>Sauna, no steam room</span><span class="n">10</span></div>
+<div class="row" data-tier="3"><span class="dot" style="background:#2563EB"></span><span>Neither, Signature club</span><span class="n">5</span></div>
+<div class="row" data-tier="4"><span class="dot" style="background:#6B7280"></span><span>Neither, franchise club</span><span class="n">10</span></div>
+<div class="shown">Showing <b>29</b> of 29 open clubs</div>
+</div>
+</body>
+<script>
+    
+    
+            var map_ddcf093969631621cb1d2a0b03415389 = L.map(
+                "map_ddcf093969631621cb1d2a0b03415389",
+                {
+                    center: [40.725, -73.985],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+map_ddcf093969631621cb1d2a0b03415389.setMinZoom(3).setMaxZoom(18);
+L.maplibreGL({style: 'https://tiles.openfreemap.org/styles/positron'}).addTo(map_ddcf093969631621cb1d2a0b03415389);
+map_ddcf093969631621cb1d2a0b03415389.attributionControl.addAttribution(
+  '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
+    
+            var feature_group_c4fd591a5834c3b5948ce7983f6336b9 = L.featureGroup(
+                [],
+                {
+}
+            );
+        
+    
+            var circle_marker_2f067a9f3d958c971a5443f356b9c8cf = L.circleMarker(
+                [40.73739, -74.02765],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#7C3AED",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_c4fd591a5834c3b5948ce7983f6336b9);
+        
+    
+        var popup_1806f453d4a5964226dbbf2968448803 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_6796a4e863d07a98e4d987d8e1c9d960 = $(`<div id="html_6796a4e863d07a98e4d987d8e1c9d960" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Hoboken</h3>
+<span class="badge" style="background:#7C3AED">Tier 1: Steam room</span>
+<p>113 River Street, Hoboken, NJ 07030</p>
+<p><b>Amenities:</b> Steam Room, Sauna<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/hoboken" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_1806f453d4a5964226dbbf2968448803.setContent(html_6796a4e863d07a98e4d987d8e1c9d960);
+            
+        
+        
+        
+
+        circle_marker_2f067a9f3d958c971a5443f356b9c8cf.bindPopup(popup_1806f453d4a5964226dbbf2968448803)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_2f067a9f3d958c971a5443f356b9c8cf.bindTooltip(
+                `<div>
+                     Hoboken
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a81c1f71b4bb529c49631fe556a21983 = L.circleMarker(
+                [40.74494, -73.977],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#7C3AED",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_c4fd591a5834c3b5948ce7983f6336b9);
+        
+    
+        var popup_dde02974d29a1566d09c4f9a20bf0816 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_c247c7fe818b73d7d3580ab4bb352c68 = $(`<div id="html_c247c7fe818b73d7d3580ab4bb352c68" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch E 34th St</h3>
+<span class="badge" style="background:#7C3AED">Tier 1: Steam room</span>
+<p>222 E 34th St, New York, NY 10016</p>
+<p><b>Amenities:</b> Steam Room, Sauna<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/e-34th-st" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_dde02974d29a1566d09c4f9a20bf0816.setContent(html_c247c7fe818b73d7d3580ab4bb352c68);
+            
+        
+        
+        
+
+        circle_marker_a81c1f71b4bb529c49631fe556a21983.bindPopup(popup_dde02974d29a1566d09c4f9a20bf0816)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_a81c1f71b4bb529c49631fe556a21983.bindTooltip(
+                `<div>
+                     E 34th St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d9ab527f71658108b7d88255f9d8964 = L.circleMarker(
+                [40.77601, -73.95642],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#7C3AED",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_c4fd591a5834c3b5948ce7983f6336b9);
+        
+    
+        var popup_b0d554b0b7830434417ed81da0832218 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_2ccbec7c63cde0fdb70707dc82fa8679 = $(`<div id="html_2ccbec7c63cde0fdb70707dc82fa8679" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch E 81st St</h3>
+<span class="badge" style="background:#7C3AED">Tier 1: Steam room</span>
+<p>1438 3rd Ave, New York, NY 10028</p>
+<p><b>Amenities:</b> Steam Room<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/e-81st-st" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_b0d554b0b7830434417ed81da0832218.setContent(html_2ccbec7c63cde0fdb70707dc82fa8679);
+            
+        
+        
+        
+
+        circle_marker_6d9ab527f71658108b7d88255f9d8964.bindPopup(popup_b0d554b0b7830434417ed81da0832218)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_6d9ab527f71658108b7d88255f9d8964.bindTooltip(
+                `<div>
+                     E 81st St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0596eac0c70d2ecc72bed434e2ea431b = L.circleMarker(
+                [40.71719, -74.00511],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#7C3AED",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_c4fd591a5834c3b5948ce7983f6336b9);
+        
+    
+        var popup_6b2e3e3cefa414955a7cb9c94c679838 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_b2ceae23ce0985e6b455c0e7cf5cf7fc = $(`<div id="html_b2ceae23ce0985e6b455c0e7cf5cf7fc" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Tribeca</h3>
+<span class="badge" style="background:#7C3AED">Tier 1: Steam room</span>
+<p>80 Leonard St, New York, NY 10013</p>
+<p><b>Amenities:</b> Steam Room, Sauna<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/tribeca" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_6b2e3e3cefa414955a7cb9c94c679838.setContent(html_b2ceae23ce0985e6b455c0e7cf5cf7fc);
+            
+        
+        
+        
+
+        circle_marker_0596eac0c70d2ecc72bed434e2ea431b.bindPopup(popup_6b2e3e3cefa414955a7cb9c94c679838)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_0596eac0c70d2ecc72bed434e2ea431b.bindTooltip(
+                `<div>
+                     Tribeca
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_c4fd591a5834c3b5948ce7983f6336b9.addTo(map_ddcf093969631621cb1d2a0b03415389);
+        
+    
+            var feature_group_e431e6e9fe57d017f45f0131cf0a5505 = L.featureGroup(
+                [],
+                {
+}
+            );
+        
+    
+            var circle_marker_6ddc42368d7a6f59e3f6071f90b2f81c = L.circleMarker(
+                [40.83454, -74.2268],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#EA580C",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_e431e6e9fe57d017f45f0131cf0a5505);
+        
+    
+        var popup_366c3a2befef2e3e7767262f53a72aa4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_a5d3c1c6a785283a5c502a13a812e886 = $(`<div id="html_a5d3c1c6a785283a5c502a13a812e886" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Verona</h3>
+<span class="badge" style="background:#EA580C">Tier 2: Sauna, no steam room</span>
+<p>309 Pompton Ave, Verona, NJ 07044</p>
+<p><b>Amenities:</b> Sauna<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/verona" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_366c3a2befef2e3e7767262f53a72aa4.setContent(html_a5d3c1c6a785283a5c502a13a812e886);
+            
+        
+        
+        
+
+        circle_marker_6ddc42368d7a6f59e3f6071f90b2f81c.bindPopup(popup_366c3a2befef2e3e7767262f53a72aa4)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_6ddc42368d7a6f59e3f6071f90b2f81c.bindTooltip(
+                `<div>
+                     Verona
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_345b2a92bd3c2f35507f398499bab5a9 = L.circleMarker(
+                [40.68771, -73.97793],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#EA580C",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_e431e6e9fe57d017f45f0131cf0a5505);
+        
+    
+        var popup_0eb645068b8f4fc46be1f6703ae1be94 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_be458b0ba783edf043d6c9dfe49b6a3c = $(`<div id="html_be458b0ba783edf043d6c9dfe49b6a3c" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Ft Greene</h3>
+<span class="badge" style="background:#EA580C">Tier 2: Sauna, no steam room</span>
+<p>691 Fulton St, Brooklyn, NY 11217</p>
+<p><b>Amenities:</b> Sauna<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/ft-greene" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_0eb645068b8f4fc46be1f6703ae1be94.setContent(html_be458b0ba783edf043d6c9dfe49b6a3c);
+            
+        
+        
+        
+
+        circle_marker_345b2a92bd3c2f35507f398499bab5a9.bindPopup(popup_0eb645068b8f4fc46be1f6703ae1be94)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_345b2a92bd3c2f35507f398499bab5a9.bindTooltip(
+                `<div>
+                     Ft Greene
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_790a1ca458f12a9a301c37520b50f40d = L.circleMarker(
+                [40.6769, -73.97244],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#EA580C",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_e431e6e9fe57d017f45f0131cf0a5505);
+        
+    
+        var popup_fee9f990826763d151699dd036109e32 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_c3066d764f70b064eafbedbcb947e883 = $(`<div id="html_c3066d764f70b064eafbedbcb947e883" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Park Slope</h3>
+<span class="badge" style="background:#EA580C">Tier 2: Sauna, no steam room</span>
+<p>314 Flatbush Ave, Brooklyn, NY 11238</p>
+<p><b>Amenities:</b> Sauna<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/park-slope" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_fee9f990826763d151699dd036109e32.setContent(html_c3066d764f70b064eafbedbcb947e883);
+            
+        
+        
+        
+
+        circle_marker_790a1ca458f12a9a301c37520b50f40d.bindPopup(popup_fee9f990826763d151699dd036109e32)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_790a1ca458f12a9a301c37520b50f40d.bindTooltip(
+                `<div>
+                     Park Slope
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b402a7e70a0f2eb2c8cb4b0a3a9afcec = L.circleMarker(
+                [40.742, -73.99835],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#EA580C",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_e431e6e9fe57d017f45f0131cf0a5505);
+        
+    
+        var popup_ae3ac9766412433be2f6fa55b12881f6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_3b01fa801d1850e1f574244f8385a329 = $(`<div id="html_3b01fa801d1850e1f574244f8385a329" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Chelsea</h3>
+<span class="badge" style="background:#EA580C">Tier 2: Sauna, no steam room</span>
+<p>220 W 19th St, New York, NY 10011</p>
+<p><b>Amenities:</b> Infrared Sauna<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/chelsea" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_ae3ac9766412433be2f6fa55b12881f6.setContent(html_3b01fa801d1850e1f574244f8385a329);
+            
+        
+        
+        
+
+        circle_marker_b402a7e70a0f2eb2c8cb4b0a3a9afcec.bindPopup(popup_ae3ac9766412433be2f6fa55b12881f6)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_b402a7e70a0f2eb2c8cb4b0a3a9afcec.bindTooltip(
+                `<div>
+                     Chelsea
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2ef62fc48afc71508d69f71c3bb78c7a = L.circleMarker(
+                [40.76037, -73.96474],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#EA580C",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_e431e6e9fe57d017f45f0131cf0a5505);
+        
+    
+        var popup_ed7fcd3eb34af8a32b7d187a326d4444 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_de88c92c362a87fe80155b36be01a320 = $(`<div id="html_de88c92c362a87fe80155b36be01a320" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch E 59th St</h3>
+<span class="badge" style="background:#EA580C">Tier 2: Sauna, no steam room</span>
+<p>1109 2nd Ave, New York, NY 10022</p>
+<p><b>Amenities:</b> Sauna<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/e-59th-st" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_ed7fcd3eb34af8a32b7d187a326d4444.setContent(html_de88c92c362a87fe80155b36be01a320);
+            
+        
+        
+        
+
+        circle_marker_2ef62fc48afc71508d69f71c3bb78c7a.bindPopup(popup_ed7fcd3eb34af8a32b7d187a326d4444)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_2ef62fc48afc71508d69f71c3bb78c7a.bindTooltip(
+                `<div>
+                     E 59th St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_189cb0a37f3a292019794d4fee17f26b = L.circleMarker(
+                [40.7086108, -74.010121321],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#EA580C",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_e431e6e9fe57d017f45f0131cf0a5505);
+        
+    
+        var popup_404c1234bcced2c9319d6b67290e2700 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_4ec576137614236b6de233ffbcba7bc9 = $(`<div id="html_4ec576137614236b6de233ffbcba7bc9" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch FiDi</h3>
+<span class="badge" style="background:#EA580C">Tier 2: Sauna, no steam room</span>
+<p>140 Broadway, New York, NY 10005</p>
+<p><b>Amenities:</b> Sauna<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/fidi" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_404c1234bcced2c9319d6b67290e2700.setContent(html_4ec576137614236b6de233ffbcba7bc9);
+            
+        
+        
+        
+
+        circle_marker_189cb0a37f3a292019794d4fee17f26b.bindPopup(popup_404c1234bcced2c9319d6b67290e2700)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_189cb0a37f3a292019794d4fee17f26b.bindTooltip(
+                `<div>
+                     FiDi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_838e1aab0b73f40294e354b4b2d9cfd4 = L.circleMarker(
+                [40.864021, -73.917311],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#EA580C",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_e431e6e9fe57d017f45f0131cf0a5505);
+        
+    
+        var popup_90331f7b39bafa510535aaec01f9c4fa = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_dca4e1c789b059995fe205e04fb9eb9e = $(`<div id="html_dca4e1c789b059995fe205e04fb9eb9e" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Inwood</h3>
+<span class="badge" style="background:#EA580C">Tier 2: Sauna, no steam room</span>
+<p>415 W. 207th St, New York, NY 10034</p>
+<p><b>Amenities:</b> Infrared Sauna<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/inwood" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_90331f7b39bafa510535aaec01f9c4fa.setContent(html_dca4e1c789b059995fe205e04fb9eb9e);
+            
+        
+        
+        
+
+        circle_marker_838e1aab0b73f40294e354b4b2d9cfd4.bindPopup(popup_90331f7b39bafa510535aaec01f9c4fa)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_838e1aab0b73f40294e354b4b2d9cfd4.bindTooltip(
+                `<div>
+                     Inwood
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e35104d34a383bc0cbbc1eb55ba9961 = L.circleMarker(
+                [40.7328, -73.98983],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#EA580C",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_e431e6e9fe57d017f45f0131cf0a5505);
+        
+    
+        var popup_7d02fa05904fa34180663a50035a8cc3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_47e6601db8f5c93d2a8c213d6fecf7d2 = $(`<div id="html_47e6601db8f5c93d2a8c213d6fecf7d2" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Union Square</h3>
+<span class="badge" style="background:#EA580C">Tier 2: Sauna, no steam room</span>
+<p>113 4th Ave, New York, NY 10003</p>
+<p><b>Amenities:</b> Dry Sauna<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/union-square" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_7d02fa05904fa34180663a50035a8cc3.setContent(html_47e6601db8f5c93d2a8c213d6fecf7d2);
+            
+        
+        
+        
+
+        circle_marker_7e35104d34a383bc0cbbc1eb55ba9961.bindPopup(popup_7d02fa05904fa34180663a50035a8cc3)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_7e35104d34a383bc0cbbc1eb55ba9961.bindTooltip(
+                `<div>
+                     Union Square
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a08002f75e52dc43bd31a1f97f27a24 = L.circleMarker(
+                [40.75329, -73.98826],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#EA580C",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_e431e6e9fe57d017f45f0131cf0a5505);
+        
+    
+        var popup_9bd9b7f25f19d6d9293fe647068b7a9c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_2112e0483f63b496ce06ff0088af2f80 = $(`<div id="html_2112e0483f63b496ce06ff0088af2f80" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch W 38th St</h3>
+<span class="badge" style="background:#EA580C">Tier 2: Sauna, no steam room</span>
+<p>1385 Broadway, New York, NY 10018</p>
+<p><b>Amenities:</b> Sauna<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/w-38th-st" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_9bd9b7f25f19d6d9293fe647068b7a9c.setContent(html_2112e0483f63b496ce06ff0088af2f80);
+            
+        
+        
+        
+
+        circle_marker_2a08002f75e52dc43bd31a1f97f27a24.bindPopup(popup_9bd9b7f25f19d6d9293fe647068b7a9c)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_2a08002f75e52dc43bd31a1f97f27a24.bindTooltip(
+                `<div>
+                     W 38th St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d0b9e4ef04eed5753d479b6399041c7 = L.circleMarker(
+                [40.78535, -73.97575],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#EA580C",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_e431e6e9fe57d017f45f0131cf0a5505);
+        
+    
+        var popup_e29baf6c6010b3bffee4aeb8d93865ea = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_496c8146ca82bb31305eb2bfdb21fcd8 = $(`<div id="html_496c8146ca82bb31305eb2bfdb21fcd8" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch W 83rd St</h3>
+<span class="badge" style="background:#EA580C">Tier 2: Sauna, no steam room</span>
+<p>162 W 83rd St, New York, NY 10024</p>
+<p><b>Amenities:</b> Sauna<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/w-83rd-st" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_e29baf6c6010b3bffee4aeb8d93865ea.setContent(html_496c8146ca82bb31305eb2bfdb21fcd8);
+            
+        
+        
+        
+
+        circle_marker_0d0b9e4ef04eed5753d479b6399041c7.bindPopup(popup_e29baf6c6010b3bffee4aeb8d93865ea)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_0d0b9e4ef04eed5753d479b6399041c7.bindTooltip(
+                `<div>
+                     W 83rd St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_e431e6e9fe57d017f45f0131cf0a5505.addTo(map_ddcf093969631621cb1d2a0b03415389);
+        
+    
+            var feature_group_2fa64a1ae88e138f31b41f64ad2b8c2c = L.featureGroup(
+                [],
+                {
+}
+            );
+        
+    
+            var circle_marker_be4718946b73a66978d0333c8e4cc4dc = L.circleMarker(
+                [40.6655929, -73.98891559999998],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#2563EB",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_2fa64a1ae88e138f31b41f64ad2b8c2c);
+        
+    
+        var popup_f81555a283a101d91b15774800b03a81 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_2e9bfabf5d8650cfcf3ef50d92d555c4 = $(`<div id="html_2e9bfabf5d8650cfcf3ef50d92d555c4" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch South Slope</h3>
+<span class="badge" style="background:#2563EB">Tier 3: Neither, Signature club</span>
+<p>555 5th Avenue, Brooklyn, NY 11215</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/south-slope" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_f81555a283a101d91b15774800b03a81.setContent(html_2e9bfabf5d8650cfcf3ef50d92d555c4);
+            
+        
+        
+        
+
+        circle_marker_be4718946b73a66978d0333c8e4cc4dc.bindPopup(popup_f81555a283a101d91b15774800b03a81)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_be4718946b73a66978d0333c8e4cc4dc.bindTooltip(
+                `<div>
+                     South Slope
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9eb31d949eb392c3f1b5da8c2042a75 = L.circleMarker(
+                [40.72741, -73.9918],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#2563EB",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_2fa64a1ae88e138f31b41f64ad2b8c2c);
+        
+    
+        var popup_89f4387ffaa406e59b54b245eb603f39 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_9de6510c438f2ec3f11d8994f7c9e749 = $(`<div id="html_9de6510c438f2ec3f11d8994f7c9e749" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Bowery</h3>
+<span class="badge" style="background:#2563EB">Tier 3: Neither, Signature club</span>
+<p>2 Cooper Sq, New York, NY 10003</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/bowery" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_89f4387ffaa406e59b54b245eb603f39.setContent(html_9de6510c438f2ec3f11d8994f7c9e749);
+            
+        
+        
+        
+
+        circle_marker_f9eb31d949eb392c3f1b5da8c2042a75.bindPopup(popup_89f4387ffaa406e59b54b245eb603f39)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_f9eb31d949eb392c3f1b5da8c2042a75.bindTooltip(
+                `<div>
+                     Bowery
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f134ab1f51d2b4b959a4223e5482f25 = L.circleMarker(
+                [40.76612, -73.96502],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#2563EB",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_2fa64a1ae88e138f31b41f64ad2b8c2c);
+        
+    
+        var popup_748ff4daef64b203f0a87fd17540b0a0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_aafddcfd40b5a252e635f4fc56e52ae6 = $(`<div id="html_aafddcfd40b5a252e635f4fc56e52ae6" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch E 66th St</h3>
+<span class="badge" style="background:#2563EB">Tier 3: Neither, Signature club</span>
+<p>1131 Third Ave, New York, NY 10065</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/e-66th-st" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_748ff4daef64b203f0a87fd17540b0a0.setContent(html_aafddcfd40b5a252e635f4fc56e52ae6);
+            
+        
+        
+        
+
+        circle_marker_0f134ab1f51d2b4b959a4223e5482f25.bindPopup(popup_748ff4daef64b203f0a87fd17540b0a0)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_0f134ab1f51d2b4b959a4223e5482f25.bindTooltip(
+                `<div>
+                     E 66th St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d3c2a5602045e8c891f3e398d7f531dc = L.circleMarker(
+                [40.7551, -73.9732],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#2563EB",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_2fa64a1ae88e138f31b41f64ad2b8c2c);
+        
+    
+        var popup_6cfdf40de8f89055e2fccd0fdc4a8ba9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_82a57cef75f3e1e7fab338d2dc189c94 = $(`<div id="html_82a57cef75f3e1e7fab338d2dc189c94" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Midtown East</h3>
+<span class="badge" style="background:#2563EB">Tier 3: Neither, Signature club</span>
+<p>511 Lexington Ave, New York, NY 10017</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/midtown-east" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_6cfdf40de8f89055e2fccd0fdc4a8ba9.setContent(html_82a57cef75f3e1e7fab338d2dc189c94);
+            
+        
+        
+        
+
+        circle_marker_d3c2a5602045e8c891f3e398d7f531dc.bindPopup(popup_6cfdf40de8f89055e2fccd0fdc4a8ba9)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_d3c2a5602045e8c891f3e398d7f531dc.bindTooltip(
+                `<div>
+                     Midtown East
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3e28e93907b8233521ce3aba781bdca2 = L.circleMarker(
+                [40.76446, -73.98349],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#2563EB",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_2fa64a1ae88e138f31b41f64ad2b8c2c);
+        
+    
+        var popup_15df3ee5fdfd0e1447431116a72ea09a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_5a31b61df1698fdafa0e320962dc4e1d = $(`<div id="html_5a31b61df1698fdafa0e320962dc4e1d" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch W 54th St</h3>
+<span class="badge" style="background:#2563EB">Tier 3: Neither, Signature club</span>
+<p>250A W 54th St, New York, NY 10019</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> Yes</p>
+<a href="https://www.crunch.com/locations/w-54th-st" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_15df3ee5fdfd0e1447431116a72ea09a.setContent(html_5a31b61df1698fdafa0e320962dc4e1d);
+            
+        
+        
+        
+
+        circle_marker_3e28e93907b8233521ce3aba781bdca2.bindPopup(popup_15df3ee5fdfd0e1447431116a72ea09a)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_3e28e93907b8233521ce3aba781bdca2.bindTooltip(
+                `<div>
+                     W 54th St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_2fa64a1ae88e138f31b41f64ad2b8c2c.addTo(map_ddcf093969631621cb1d2a0b03415389);
+        
+    
+            var feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd = L.featureGroup(
+                [],
+                {
+}
+            );
+        
+    
+            var circle_marker_395e3bd07ac496ad2c7a99147b051d80 = L.circleMarker(
+                [40.87152, -74.15497],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#6B7280",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd);
+        
+    
+        var popup_120af9fc073803d6d4461e1295d4fd16 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_9a8ef02d8b90d9eacb6f63498fbdf315 = $(`<div id="html_9a8ef02d8b90d9eacb6f63498fbdf315" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Clifton</h3>
+<span class="badge" style="background:#6B7280">Tier 4: Neither, franchise club</span>
+<p>895 Paulison Avenue, Clifton, NJ 07011</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/clifton" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_120af9fc073803d6d4461e1295d4fd16.setContent(html_9a8ef02d8b90d9eacb6f63498fbdf315);
+            
+        
+        
+        
+
+        circle_marker_395e3bd07ac496ad2c7a99147b051d80.bindPopup(popup_120af9fc073803d6d4461e1295d4fd16)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_395e3bd07ac496ad2c7a99147b051d80.bindTooltip(
+                `<div>
+                     Clifton
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ebf5c0b6b450bc37d379198c1bd1764 = L.circleMarker(
+                [40.80427, -74.01208],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#6B7280",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd);
+        
+    
+        var popup_33d94e2d631f2e20f2a29b81a282a040 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_aee5dc9580b6ecc6e549c38e89cc33cd = $(`<div id="html_aee5dc9580b6ecc6e549c38e89cc33cd" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch North Bergen</h3>
+<span class="badge" style="background:#6B7280">Tier 4: Neither, franchise club</span>
+<p>2819 Kennedy Blvd, North Bergen, NJ 07047</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/north-bergen" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_33d94e2d631f2e20f2a29b81a282a040.setContent(html_aee5dc9580b6ecc6e549c38e89cc33cd);
+            
+        
+        
+        
+
+        circle_marker_3ebf5c0b6b450bc37d379198c1bd1764.bindPopup(popup_33d94e2d631f2e20f2a29b81a282a040)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_3ebf5c0b6b450bc37d379198c1bd1764.bindTooltip(
+                `<div>
+                     North Bergen
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_652dcfacdff85e0c3e6c26aff19b0396 = L.circleMarker(
+                [40.87281, -73.87463],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#6B7280",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd);
+        
+    
+        var popup_b7e8e49f6439fb53e5ff567372b01311 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_0ab0170ee00e24df06937330fc804431 = $(`<div id="html_0ab0170ee00e24df06937330fc804431" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Norwood</h3>
+<span class="badge" style="background:#6B7280">Tier 4: Neither, franchise club</span>
+<p>3170 Webster Ave, Bronx, NY 10467</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/norwood" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_b7e8e49f6439fb53e5ff567372b01311.setContent(html_0ab0170ee00e24df06937330fc804431);
+            
+        
+        
+        
+
+        circle_marker_652dcfacdff85e0c3e6c26aff19b0396.bindPopup(popup_b7e8e49f6439fb53e5ff567372b01311)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_652dcfacdff85e0c3e6c26aff19b0396.bindTooltip(
+                `<div>
+                     Norwood
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_97d6a451a28ec7c37f83f37a85487cd9 = L.circleMarker(
+                [40.593102, -73.997528],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#6B7280",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd);
+        
+    
+        var popup_ad80875d9050364e19862c6e51e972df = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_22a8ba5d598a1f09535356e6f8efb6e9 = $(`<div id="html_22a8ba5d598a1f09535356e6f8efb6e9" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Bensonhurst</h3>
+<span class="badge" style="background:#6B7280">Tier 4: Neither, franchise club</span>
+<p>1736 Shore Parkway, Brooklyn, NY 11214</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/bensonhurst" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_ad80875d9050364e19862c6e51e972df.setContent(html_22a8ba5d598a1f09535356e6f8efb6e9);
+            
+        
+        
+        
+
+        circle_marker_97d6a451a28ec7c37f83f37a85487cd9.bindPopup(popup_ad80875d9050364e19862c6e51e972df)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_97d6a451a28ec7c37f83f37a85487cd9.bindTooltip(
+                `<div>
+                     Bensonhurst
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_028c94116b9f2aae8eb555db6edd73f9 = L.circleMarker(
+                [40.66324, -73.93297],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#6B7280",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd);
+        
+    
+        var popup_b6716b07963bf4e955b3746f5ec85922 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_cd81fc2453480a2154689cf9986bbe31 = $(`<div id="html_cd81fc2453480a2154689cf9986bbe31" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Crown Heights</h3>
+<span class="badge" style="background:#6B7280">Tier 4: Neither, franchise club</span>
+<p>842 Lefferts Ave, Brooklyn, NY 11203</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/crown-heights" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_b6716b07963bf4e955b3746f5ec85922.setContent(html_cd81fc2453480a2154689cf9986bbe31);
+            
+        
+        
+        
+
+        circle_marker_028c94116b9f2aae8eb555db6edd73f9.bindPopup(popup_b6716b07963bf4e955b3746f5ec85922)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_028c94116b9f2aae8eb555db6edd73f9.bindTooltip(
+                `<div>
+                     Crown Heights
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a16f3c10ce69b517b3d2c56a0abe26a = L.circleMarker(
+                [40.64574, -73.95825],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#6B7280",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd);
+        
+    
+        var popup_e387b6c9e2592afec5b9aa977b5d94a6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_25b8955656f7bb7c6ae5185f0ac78192 = $(`<div id="html_25b8955656f7bb7c6ae5185f0ac78192" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Flatbush</h3>
+<span class="badge" style="background:#6B7280">Tier 4: Neither, franchise club</span>
+<p>1038 Flatbush Ave, Brooklyn, NY 11226</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/flatbush" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_e387b6c9e2592afec5b9aa977b5d94a6.setContent(html_25b8955656f7bb7c6ae5185f0ac78192);
+            
+        
+        
+        
+
+        circle_marker_8a16f3c10ce69b517b3d2c56a0abe26a.bindPopup(popup_e387b6c9e2592afec5b9aa977b5d94a6)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_8a16f3c10ce69b517b3d2c56a0abe26a.bindTooltip(
+                `<div>
+                     Flatbush
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_69de92a51721d0078631809e4eb01f47 = L.circleMarker(
+                [40.72841, -73.9539],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#6B7280",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd);
+        
+    
+        var popup_de72b09972bd558dded6bd24afdfe7a5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_61e009c8e7a657c3f27a1f27ac2e1d23 = $(`<div id="html_61e009c8e7a657c3f27a1f27ac2e1d23" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Greenpoint</h3>
+<span class="badge" style="background:#6B7280">Tier 4: Neither, franchise club</span>
+<p>825 Manhattan Ave, Brooklyn, NY 11222</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/greenpoint" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_de72b09972bd558dded6bd24afdfe7a5.setContent(html_61e009c8e7a657c3f27a1f27ac2e1d23);
+            
+        
+        
+        
+
+        circle_marker_69de92a51721d0078631809e4eb01f47.bindPopup(popup_de72b09972bd558dded6bd24afdfe7a5)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_69de92a51721d0078631809e4eb01f47.bindTooltip(
+                `<div>
+                     Greenpoint
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e05f6555c7b3f6db542915c3cbfa2e32 = L.circleMarker(
+                [40.6798, -73.77473],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#6B7280",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd);
+        
+    
+        var popup_c7fd193a6eed8a6d28849ecda4dce1b0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_d439c11d77c7aa9889ef6c9a151ed20e = $(`<div id="html_d439c11d77c7aa9889ef6c9a151ed20e" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Rochdale</h3>
+<span class="badge" style="background:#6B7280">Tier 4: Neither, franchise club</span>
+<p>166-10 Baisley Boulevard, Floor 2, Jamaica, NY 11434</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/rochdale" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_c7fd193a6eed8a6d28849ecda4dce1b0.setContent(html_d439c11d77c7aa9889ef6c9a151ed20e);
+            
+        
+        
+        
+
+        circle_marker_e05f6555c7b3f6db542915c3cbfa2e32.bindPopup(popup_c7fd193a6eed8a6d28849ecda4dce1b0)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_e05f6555c7b3f6db542915c3cbfa2e32.bindTooltip(
+                `<div>
+                     Rochdale
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38e27a3ed911b869d9c3f6b471343407 = L.circleMarker(
+                [40.69871, -73.834],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#6B7280",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd);
+        
+    
+        var popup_5ef718edde2bf466158fa3fab120ac21 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_68c23523a2323b9652bc8fd82a13fb7b = $(`<div id="html_68c23523a2323b9652bc8fd82a13fb7b" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Richmond Hill</h3>
+<span class="badge" style="background:#6B7280">Tier 4: Neither, franchise club</span>
+<p>115-02 Jamaica Ave, Queens, NY 11418</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/richmond-hill" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_5ef718edde2bf466158fa3fab120ac21.setContent(html_68c23523a2323b9652bc8fd82a13fb7b);
+            
+        
+        
+        
+
+        circle_marker_38e27a3ed911b869d9c3f6b471343407.bindPopup(popup_5ef718edde2bf466158fa3fab120ac21)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_38e27a3ed911b869d9c3f6b471343407.bindTooltip(
+                `<div>
+                     Richmond Hill
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d919577f32b9d6f34fb16936100647ed = L.circleMarker(
+                [40.63351, -74.07586],
+                {
+  "stroke": true,
+  "color": "#fff",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#6B7280",
+  "fillOpacity": 0.95,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8,
+}
+            ).addTo(feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd);
+        
+    
+        var popup_d26d74d42b0c101c562e7483934ff778 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_21ca079f5fc6149cb4408a80d0bceb34 = $(`<div id="html_21ca079f5fc6149cb4408a80d0bceb34" style="width: 100.0%; height: 100.0%;"><div class="club">
+<h3>Crunch Staten Island</h3>
+<span class="badge" style="background:#6B7280">Tier 4: Neither, franchise club</span>
+<p>364 Bay St, Staten Island, NY 10301</p>
+<p><b>Amenities:</b> None<br>
+<b>Signature:</b> No (franchise)</p>
+<a href="https://www.crunch.com/locations/staten-island" target="_blank" rel="noopener">View on crunch.com</a>
+</div></div>`)[0];
+            
+                popup_d26d74d42b0c101c562e7483934ff778.setContent(html_21ca079f5fc6149cb4408a80d0bceb34);
+            
+        
+        
+        
+
+        circle_marker_d919577f32b9d6f34fb16936100647ed.bindPopup(popup_d26d74d42b0c101c562e7483934ff778)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_d919577f32b9d6f34fb16936100647ed.bindTooltip(
+                `<div>
+                     Staten Island
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd.addTo(map_ddcf093969631621cb1d2a0b03415389);
+        
+    
+            var layer_control_8abd4283b89d6f9bb7284fc13d8ab98a_layers = {
+                base_layers : {
+                },
+                overlays :  {
+                    "\u003cspan class=\"dot\" style=\"background:#7C3AED\"\u003e\u003c/span\u003e Steam room" : feature_group_c4fd591a5834c3b5948ce7983f6336b9,
+                    "\u003cspan class=\"dot\" style=\"background:#EA580C\"\u003e\u003c/span\u003e Sauna, no steam room" : feature_group_e431e6e9fe57d017f45f0131cf0a5505,
+                    "\u003cspan class=\"dot\" style=\"background:#2563EB\"\u003e\u003c/span\u003e Neither, Signature club" : feature_group_2fa64a1ae88e138f31b41f64ad2b8c2c,
+                    "\u003cspan class=\"dot\" style=\"background:#6B7280\"\u003e\u003c/span\u003e Neither, franchise club" : feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd,
+                },
+            };
+            let layer_control_8abd4283b89d6f9bb7284fc13d8ab98a = L.control.layers(
+                layer_control_8abd4283b89d6f9bb7284fc13d8ab98a_layers.base_layers,
+                layer_control_8abd4283b89d6f9bb7284fc13d8ab98a_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_ddcf093969631621cb1d2a0b03415389);
+
+        
+    
+(function () {
+  var map = map_ddcf093969631621cb1d2a0b03415389;
+  var layers = [{tier: 1, count: 4, layer: feature_group_c4fd591a5834c3b5948ce7983f6336b9},{tier: 2, count: 10, layer: feature_group_e431e6e9fe57d017f45f0131cf0a5505},{tier: 3, count: 5, layer: feature_group_2fa64a1ae88e138f31b41f64ad2b8c2c},{tier: 4, count: 10, layer: feature_group_f94b3ad5b389c4b112f91d4ce4a2c1fd},];
+  function update() {
+    var shown = 0;
+    layers.forEach(function (l) {
+      var on = map.hasLayer(l.layer);
+      if (on) shown += l.count;
+      document.querySelector('.legend [data-tier="' + l.tier + '"]').classList.toggle('off', !on);
+    });
+    document.querySelector('.legend .shown b').textContent = shown;
+  }
+  map.on('overlayadd overlayremove', update);
+  if (window.innerWidth < 600) layer_control_8abd4283b89d6f9bb7284fc13d8ab98a.collapse();
+})();
+</script>
+</html>
