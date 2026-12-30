@@ -2,7 +2,7 @@
 
 ### [NYC Map](https://ahmedmustafa2.github.io/crunch-amenity-map/nyc.html) | [US Map](https://ahmedmustafa2.github.io/crunch-amenity-map/us.html)
 
-Which Crunch gyms have a steam room or sauna? These two interactive maps show every open U.S. club, colored by what its own page on crunch.com lists.
+Which Crunch gyms have a steam room or sauna? These two interactive maps show every open U.S. club, colored by what its own page on crunch.com lists. Nothing to install: open a map, then click or tap a dot for that club's details.
 
 <!-- counts:start -->
 | Tier | NYC metro | US |
@@ -14,7 +14,7 @@ Which Crunch gyms have a steam room or sauna? These two interactive maps show ev
 | **All open clubs** | **29** | **568** |
 <!-- counts:end -->
 
-Data collected December 29, 2026. NYC metro means New York and New Jersey clubs within 15 miles of Midtown.
+Data collected December 29, 2026. NYC metro means New York and New Jersey clubs within 15 miles of Midtown. "Signature" clubs are the ones Crunch runs itself; the rest are franchises.
 
 ## How it works
 
@@ -38,6 +38,7 @@ Without `--refresh`, the scraper reuses the pages saved in `.cache/`.
 - The maps show what Crunch publishes, which may not match what is working in the club today.
 - Popups say "Dry Sauna" or "Infrared Sauna" only when Crunch does. Otherwise they say "Sauna", and the CSV records the type as `unspecified`.
 - Coming-soon clubs and clubs that have announced a closing date are left out.
+- Checked against [ScrapeTable's Crunch list](https://www.scrapetable.com/locations/crunch-fitness) (December 8, 2026): all 565 clubs outside Puerto Rico appear there with the same state and ZIP code.
 - Puerto Rico is included. Crunch "Select" clubs count as franchises.
 - The basemap is the Positron style from OpenFreeMap, because CARTO's hosted version now needs an API key.
 
